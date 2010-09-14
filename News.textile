@@ -1,3 +1,11 @@
+h2. New Feature: Person Tags
+
+_August 3, 2010_ by asalant
+
+Today I've released support for tagging people with arbitrary labels. We've implemented this in an effort to support a range of requests we've heard from SFBK and other shops for custom fields on person records. While this solution does not handle all cases (like storing bike serial number for a member), it does provide a flexible mechanism for many cases. For example, we're using it to track who has keys to the shop.
+
+This implementation is preliminary and will evolve as we get more input on where it needs improvement.
+
 h2. freehub.bikekitchen.org on Engine Yard AppCloud
 
 _June 25, 2010_ by asalant
