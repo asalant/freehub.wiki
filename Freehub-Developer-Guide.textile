@@ -66,7 +66,7 @@ h2. Related Projects/Tools
 Freehub uses...
 ..."HAML":http://haml-lang.com for generating markup in its views.
 ...the Ruby Test::Unit testing suite with Rails fixtures.
-...annotate-models plugin for model schema information
+..."annotate-models":http://github.com/ctran/annotate_models plugin for model schema information
 
 h2. License
 
