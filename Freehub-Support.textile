@@ -12,4 +12,4 @@ h2. Frequently Asked Questions
 
 h3. What is the current status of Freehub?
 
-Check the [[Blog]] for Freehub news and updates.
+Check [[News]] for Freehub news and updates.
