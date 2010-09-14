@@ -39,7 +39,7 @@ The [[Freehub Support]] page provides information on how to get the help you nee
 
 h2. User Guide
 
-The [[User Guide]] is a work in progress. Check it out for frequently answered questions, reporting tips and more. If you don't find what you are looking for let us know at"freehub@bikekitchen.org":mailto:freehub@bikekitchen.org.
+The [[User Guide]] is a work in progress. Check it out for frequently answered questions, reporting tips and more. If you don't find what you are looking for let us know at "freehub@bikekitchen.org":mailto:freehub@bikekitchen.org.
 
 h2. For Developers / Open Source
 
