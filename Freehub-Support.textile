@@ -1,0 +1,15 @@
+h1. Help & Support
+
+h2. Feedback
+
+Please send comments and feedback to "freehub@bikekitchen.org":mailto:freehub@bikekitchen.org.
+
+h2. Bugs and Enhancements
+
+Report bugs or request enhancements using the ticketing system provided here by [/newticket creating a new ticket]. Please check the list of [/report/1 currently open tickets] to avoid submitting duplicates. When reporting a bug be sure to provide as much detail as possible including the browser and operating system you are using.
+
+h2. Frequently Asked Questions
+
+h3. What is the current status of Freehub?
+
+Check the [[Blog]] for Freehub news and updates.
