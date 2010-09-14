@@ -1,3 +1,11 @@
+h2. Migrated from Markaby to HAML
+
+_June 8, 2010_ by asalant
+
+I've completed the first step in the process of upgrading Rails - I've replaced the Markaby templating engine with HAML. One of the nice things about HAML is that it is widely used and well documented. This makes it a good candidate for an open source project like Freehub. It is also already compatible with Rails 3 for when we want to upgrade to that (I'm targeting 2.3.5 for now).
+
+See "http://haml-lang.com/":http://haml-lang.com/ for info on how to use HAML yourself.
+
 h2. Moved to GitHub
 
 _April 21, 2010_ by asalant
