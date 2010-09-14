@@ -34,14 +34,15 @@ See test/fixtures/users.yml for test login information.
 
 h2. Deployment
 
-For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud. Use the AppCloud dashboard to trigger new stage and production deploys. Automation to come.
+For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud. Use the "AppCloud dashboard":https://cloud.engineyard.com/dashboard to trigger new stage and production deploys. Automation to come.
 
 h2. Related Projects/Tools
 
-Freehub uses...
-..."HAML":http://haml-lang.com for generating markup in its views.
-...the Ruby Test::Unit testing suite with Rails fixtures.
-..."annotate-models":http://github.com/ctran/annotate_models plugin for model schema information
+Freehub uses:
+
+* "HAML":http://haml-lang.com for generating markup in its views.
+* the Ruby Test::Unit testing suite with Rails fixtures.
+* "annotate-models":http://github.com/ctran/annotate_models plugin for model schema information
 
 h2. License
 
