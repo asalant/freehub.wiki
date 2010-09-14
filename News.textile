@@ -1,4 +1,4 @@
-h2. Moving to GitHub
+h2. Moved to GitHub
 
 _April 21, 2010_ by asalant
 
