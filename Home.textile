@@ -1,4 +1,4 @@
-h1. Welcome to the Freehub Tracker
+h1. Welcome to the Freehub Project
 
 Freehub is free and open source software developed by the "San Francisco Bike Kitchen":http://www.bikekitchen.org  to track membership and visits to the shop. 
 
