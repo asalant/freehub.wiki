@@ -34,32 +34,7 @@ See test/fixtures/users.yml for test login information.
 
 h2. Deployment
 
-For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub deploys using capistrano to slices at Engine Yard for both staging and production. Here is the initial [[Engine Yard configuration]].
-
-To deploy to Engine Yard you must first install the "eycap gem":http://github.com/engineyard/eycap/tree/master.
-
-<pre>
-<code>gem sources -a http://gems.github.com/
-gem install engineyard-eycap</code>
-</pre>
-
-To see a list of capistrano tasks available:
-
-<pre>
-<code>cap -T</code>
-</pre>
-
-To deploy to staging with pending migrations:
-
-<pre>
-<code>cap staging deploy:migrations</code>
-</pre>
-
-To deploy to production with pending migrations:
-
-<pre>
-<code>cap production deploy:migrations</code>
-</pre>
+For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud. Use the AppCloud dashboard to trigger new stage and production deploys. Automation to come.
 
 h2. Related Projects/Tools
 
