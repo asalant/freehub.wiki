@@ -8,7 +8,7 @@ You can check Freehub out from "GitHub":http://github.com/asalant/freehub.
 
 h2. Development
 
-Set up your development environment with recent versions of MySQL and Rails version 2.0.2 per "http://rubyonrails.org/down":http://rubyonrails.org/down.
+Set up your development environment with recent versions of MySQL and Rails version 2.3.5 per "http://rubyonrails.org/down":http://rubyonrails.org/down.
 
 Then check out Freehub, create the test and development databases, migrate the database the current version and run the test suite:
 
@@ -30,7 +30,7 @@ See test/fixtures/users.yml for test login information.
 
 h2. Deployment
 
-Freehub deploys using capistrano to slices at Engine Yard for both staging and production. Here is the initial [[Engine Yard configuration]].
+For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub deploys using capistrano to slices at Engine Yard for both staging and production. Here is the initial [[Engine Yard configuration]].
 
 To deploy to Engine Yard you must first install the "eycap gem":http://github.com/engineyard/eycap/tree/master.
 
@@ -59,9 +59,9 @@ To deploy to production with pending migrations:
 
 h2. Related Projects/Tools
 
-Freehub uses "Markaby":http://github.com/markaby/markaby for generating markup in its views.
+Freehub uses "HAML":http://haml-lang.com for generating markup in its views.
 
-Freehub uses -fill this in- testing suite.
+Freehub uses the Ruby Test::Unit testing suite with Rails fixtures.
 
 h2. License
 
