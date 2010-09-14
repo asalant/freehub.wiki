@@ -66,6 +66,12 @@ Freehub uses:
 * the Ruby Test::Unit testing suite with Rails fixtures.
 * "annotate-models":http://github.com/ctran/annotate_models plugin for model schema information
 
+h2. References and Tutorials
+
+* "Rails API, method reference":http://api.rubyonrails.org/
+* "Front to back Rails tutorial":http://railstutorial.org/  that uses github as its example VCS. Uses Heroku for deployment, eRB for views and rspec for testing, which isn't that helpful, but it's a good starter tutorial anyway.
+* "RailsGuides":http://guides.rubyonrails.org/index.html In depth guides to particular features. Look here if you're already familiar with rails, but need more.
+
 h2. License
 
 Freehub is licensed for use under the "Apache 2.0 License":http://www.apache.org/licenses/LICENSE-2.0.
