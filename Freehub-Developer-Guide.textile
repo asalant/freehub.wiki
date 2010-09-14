@@ -42,6 +42,8 @@ h3. Command Line
 
 You may also trigger deploys with "GitHub post-commit hooks":http://docs.engineyard.com/howtos/howto-deploy-your-app-from-github-with-a-post-commit-hook.
 
+To merge master to the stable release branch and deploy to staging:
+
 <pre>
 <code>git checkout release
 git merge -m"[deploy Freehub_Staging] Deploy release branch to staging" master 
@@ -49,6 +51,7 @@ git push origin release</code>
 </pre>
 
 To release the stable release branch to production:
+
 <pre>
 <code>git checkout release
 git commit --allow-empty -m"[deploy Freehub_Production] Deploy release branch to production" master 
