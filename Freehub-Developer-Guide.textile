@@ -42,7 +42,7 @@ You may also trigger deploys with "GitHub post-commit hooks":http://docs.enginey
 
 <pre>
 <code>git checkout release
-git merge master -m"[deploy Freehub_Staging] Deploy release branch to staging"
+git merge -m"[deploy Freehub_Staging] Deploy release branch to staging" master 
 git push origin release</code>
 </pre>
 
