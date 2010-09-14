@@ -12,8 +12,6 @@ h2. Development
 
 Set up your development environment with recent versions of MySQL and Rails version 2.3.5 per "http://rubyonrails.org/down":http://rubyonrails.org/down.
 
-Installing the MySQL gem on Fedora requires the ruby-devel package. Debian based distributions may require rubyx.x-dev packages. It may be easier to install the gem from your package manager than using the gem install scripts.
-
 Then check out Freehub, create the test and development databases, migrate the database the current version and run the test suite:
 
 <pre>
@@ -32,9 +30,23 @@ If all tests pass you are set up and ready to go. To load the fixture data so th
 
 See test/fixtures/users.yml for test login information.
 
+h3. Linux Setup Notes
+
+Installing the MySQL gem on Fedora requires the ruby-devel package. Debian based distributions may require rubyx.x-dev packages. It may be easier to install the gem from your package manager than using the gem install scripts.
+
 h2. Deployment
 
-For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. Use the "AppCloud dashboard":https://cloud.engineyard.com/dashboard to trigger new stage and production deploys. You may also trigger deploys with "GitHub post-commit hooks":http://docs.engineyard.com/howtos/howto-deploy-your-app-from-github-with-a-post-commit-hook.
+For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. Use the "AppCloud dashboard":https://cloud.engineyard.com/dashboard to trigger new stage and production deploys. 
+
+You may also trigger deploys with "GitHub post-commit hooks":http://docs.engineyard.com/howtos/howto-deploy-your-app-from-github-with-a-post-commit-hook.
+
+<pre>
+<code>git checkout release
+git merge master -m"[deploy Freehub_Staging] Deploy release branch to staging"
+git push origin release</code>
+</pre>
+
+For production, the environment name is Freehub_Production.
 
 h2. Related Projects/Tools
 
