@@ -46,7 +46,7 @@ To merge master to the stable release branch and deploy to staging:
 
 <pre>
 <code>git checkout release
-git merge -m"[deploy Freehub_Staging] Deploy release branch to staging" master 
+git merge -m"[deploy Freehub_Staging migrate] Deploy release branch to staging" master 
 git push origin release</code>
 </pre>
 
@@ -54,7 +54,7 @@ To release the stable release branch to production:
 
 <pre>
 <code>git checkout release
-git commit --allow-empty -m"[deploy Freehub_Production] Deploy release branch to production" master 
+git commit --allow-empty -m"[deploy Freehub_Production migrate] Deploy release branch to production" master 
 git push origin release</code>
 </pre>
 
