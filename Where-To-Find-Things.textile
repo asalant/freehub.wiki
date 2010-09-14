@@ -5,3 +5,4 @@ This page is meant to introduce developers new to rails and/or freehub to the di
 | The pages themselves | app/views | This is where Rails stores its Views, see "here":http://www.railstutorial.org/chapters/beginning#sec:mvc for more info. |
 | The code that interacts with the database and pages | app/controllers | This is where Rails stores its Controllers, see "here":http://www.railstutorial.org/chapters/beginning#sec:mvc for more info. |
 | The stylesheets (CSS) | public/stylesheets | As any good modern web developer should, use these instead of inline formatting on views |
+| The database information | db/migrate | If you need to change the database, use "script/generate migration changeName" to create a new migration and make the changes there, refer to the older migrations for this but do not edit them. |
