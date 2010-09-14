@@ -1,0 +1,4 @@
+h2. Moving to GitHub
+_April 21, 2010_ by asalant
+
+I've migrated our SVN repository from CVSDude to GitHub and moved over the relevant wiki pages. There's still a couple more things to move but starting now, GitHub should be the primary source of code and information for Freehub.
