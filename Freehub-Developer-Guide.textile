@@ -6,6 +6,8 @@ To contribute to Freehub, join the "freehub-users google group":http://groups.go
 
 You can check Freehub out from "GitHub":http://github.com/asalant/freehub.
 
+See [[Where To Find Things]] to start getting familiar with Freehub.
+
 h2. Development
 
 Set up your development environment with recent versions of MySQL and Rails version 2.3.5 per "http://rubyonrails.org/down":http://rubyonrails.org/down.
