@@ -46,5 +46,3 @@ h2. For Developers / Open Source
 Freehub is built with the "Ruby on Rails":http://www.rubyonrails.org web development framework.
 
 The [[Freehub Developer Guide]] contains information on contributing to the development of Freehub.
-
-The [[Freehub Steering Committee]] is a small group of people aggregating input from many sources to determine the future of Freehub.
