@@ -30,7 +30,7 @@ See test/fixtures/users.yml for test login information.
 
 h2. Deployment
 
-Freehub deploys using capistrano to slices at Engine Yard for both staging and production.
+Freehub deploys using capistrano to slices at Engine Yard for both staging and production. Here is the initial [[Engine Yard configuration]].
 
 To deploy to Engine Yard you must first install the "eycap gem":http://github.com/engineyard/eycap/tree/master.
 
