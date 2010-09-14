@@ -57,6 +57,11 @@ To deploy to production with pending migrations:
 <code>cap production deploy:migrations</code>
 </pre>
 
+h2. Related Projects/Tools
+
+Freehub uses "Markaby":http://github.com/markaby/markaby for generating markup in its views.
+
+Freehub uses -fill this in- testing suite.
 
 h2. License
 
