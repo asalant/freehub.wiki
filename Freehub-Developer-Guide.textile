@@ -54,7 +54,7 @@ To release the stable release branch to production:
 
 <pre>
 <code>git checkout release
-git commit --allow-empty -m"[deploy Freehub_Production migrate] Deploy release branch to production" master 
+git commit --allow-empty -m"[deploy Freehub_Production migrate] Deploy release branch to production" 
 git push origin release</code>
 </pre>
 
