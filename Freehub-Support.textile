@@ -1,5 +1,3 @@
-h1. Help & Support
-
 h2. Feedback
 
 Please send comments and feedback to "freehub@bikekitchen.org":mailto:freehub@bikekitchen.org.
