@@ -12,19 +12,23 @@ Set up your development environment with recent versions of MySQL and Rails vers
 
 Then check out Freehub, create the test and development databases, migrate the database the current version and run the test suite:
 
-{{{
+<pre>
+<code>
 git clone http://github.com/asalant/freehub.git freehub
 cd freehub
 rake db:create:all
 rake db:migrate
 rake test
-}}}
+</code>
+</pre>
 
 If all tests pass you are set up and ready to go. To load the fixture data so that you can play with Freehub in your development environment run:
 
-{{{
+<pre>
+<code>
 rake db:fixtures:load
-}}}
+</code>
+</pre>
 
 See test/fixtures/users.yml for test login information.
 
@@ -34,28 +38,36 @@ Freehub deploys using capistrano to slices at Engine Yard for both staging and p
 
 To deploy to Engine Yard you must first install the "eycap gem":http://github.com/engineyard/eycap/tree/master.
 
-{{{
+<pre>
+<code>
 gem sources -a http://gems.github.com/
 gem install engineyard-eycap
-}}}
+</code>
+</pre>
 
 To see a list of capistrano tasks available:
 
-{{{
+<pre>
+<code>
 cap -T
-}}}
+</code>
+</pre>
 
 To deploy to staging with pending migrations:
 
-{{{
+<pre>
+<code>
 cap staging deploy:migrations
-}}}
+</code>
+</pre>
 
 To deploy to production with pending migrations:
 
-{{{
+<pre>
+<code>
 cap production deploy:migrations
-}}}
+</code>
+</pre>
 
 
 h2. License
