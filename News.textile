@@ -1,3 +1,9 @@
+h2. freehub.bikekitchen.org on Engine Yard AppCloud
+
+_June 25, 2010_ by asalant
+
+I've moved Freehub from the to-be-terminated Engine Yard private cloud to their Amazon EC2-based AppCloud platform. It appears that moving to a dedicated database on EC2 from the shared and clustered database on the private cloud has improved response times as much as 4x.
+
 h2. Rails 2.3.5 Upgrade Complete
 
 _June 11, 2010_ by asalant
