@@ -1,8 +1,4 @@
-h1. Introduction
-
 This page is meant to introduce developers new to rails and/or freehub to the directory structure of the project so one can easily find that which he or she seeks.
-
-h1. Rails Specific
 
 |_. What |_. Where |_.  Description |
 | The objects for people, users, orgs, etc | app/models | This is where Rails stores its Models, see "here":http://www.railstutorial.org/chapters/beginning#sec:mvc for more info. |
