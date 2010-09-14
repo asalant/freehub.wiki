@@ -1,3 +1,11 @@
+h2. Rails 2.3.5 Upgrade Complete
+
+_June 11, 2010_ by asalant
+
+Freehub has been upgraded to Rails 2.3.5. The major work in this upgrade (in addition to moving to HAML as described below) was switching to using the time zone support introduced in Rails 2.1. I'm hoping that this upgrade will make it easier for new developers to get up and running with Freehub more easily and for me and others to add new features. Woohoo!
+
+The master branch in GitHub is now the 2.3.5 version. The 2.0.2 version is tagged as 'rails_2.0.2' for anyone who needs that. "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org on Engine Yard is now running the 2.3.5 version.
+
 h2. Migrated from Markaby to HAML
 
 _June 8, 2010_ by asalant
