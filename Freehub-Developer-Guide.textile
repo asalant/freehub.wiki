@@ -1,0 +1,63 @@
+This developer guide is a work in progress with information added as we need to capture it.
+
+h2. Contributors
+
+To contribute to Freehub, join the "freehub-users google group":http://groups.google.com/group/freehub-users and introduce yourself. We'll take it from there.
+
+You can check Freehub out from "GitHub":http://github.com/asalant/freehub.
+
+h2. Development
+
+Set up your development environment with recent versions of MySQL and Rails version 2.0.2 per "http://rubyonrails.org/down":http://rubyonrails.org/down.
+
+Then check out Freehub, create the test and development databases, migrate the database the current version and run the test suite:
+
+{{{
+git clone http://github.com/asalant/freehub.git freehub
+cd freehub
+rake db:create:all
+rake db:migrate
+rake test
+}}}
+
+If all tests pass you are set up and ready to go. To load the fixture data so that you can play with Freehub in your development environment run:
+
+{{{
+rake db:fixtures:load
+}}}
+
+See test/fixtures/users.yml for test login information.
+
+h2. Deployment
+
+Freehub deploys using capistrano to slices at Engine Yard for both staging and production.
+
+To deploy to Engine Yard you must first install the "eycap gem":http://github.com/engineyard/eycap/tree/master.
+
+{{{
+gem sources -a http://gems.github.com/
+gem install engineyard-eycap
+}}}
+
+To see a list of capistrano tasks available:
+
+{{{
+cap -T
+}}}
+
+To deploy to staging with pending migrations:
+
+{{{
+cap staging deploy:migrations
+}}}
+
+To deploy to production with pending migrations:
+
+{{{
+cap production deploy:migrations
+}}}
+
+
+h2. License
+
+Freehub is licensed for use under the "Apache 2.0 License":http://www.apache.org/licenses/LICENSE-2.0.
