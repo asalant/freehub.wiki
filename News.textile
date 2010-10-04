@@ -1,3 +1,13 @@
+h2. Broken Report Export Fixed
+
+_October 3, 2010_ by asalant
+
+I received a report this morning from Dugan at the MoBo Bicycle Co-op in Cincinnati that report exports were failing by serving an empty file. 
+
+This issue is now resolved. 
+
+The problem appeared to have been introduced by the last series of upgrades (including a Rails upgrade) that we did when we moved to EngineYard. This means that export has probably not been working since end of June. We have test coverage for CSV export but it appears that the Rails test infrastructure does not emulate the real implementation sufficiently to product this issue in unit tests. Thanks to Dugan for sending me the heads up!
+
 h2. New Feature: Person Tags
 
 _August 3, 2010_ by asalant
