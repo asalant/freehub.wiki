@@ -32,7 +32,7 @@ See test/fixtures/users.yml for test login information.
 
 h3. Linux Setup Notes
 
-Installing the MySQL gem on Fedora requires the ruby-devel package. Debian based distributions may require rubyx.x-dev packages. It may be easier to install the gem from your package manager than using the gem install scripts.
+Installing the MySQL gem on Fedora requires the ruby-devel package. Ubuntu based (and probably Debian based) distros require package libmysql-ruby. It may be easier to install the gem from your package manager than using the gem install scripts.
 
 h2. Deployment
 
