@@ -1,3 +1,11 @@
+h2. Upgraded to Ruby 1.9
+
+_March 31, 2014_ by asalant
+
+Wow. Been a while since an update. Doesn't mean that Freehub hasn't been used to run several bike coops worldwide for the last 4 years!
+
+Thanks to great work by @alex-frost, Freehub is now enjoying a long overdue upgrade to Ruby 1.9.3. This should make it much easier to get set up to do development on popular operating systems, especially OSX. 
+
 h2. Broken Report Export Fixed
 
 _October 3, 2010_ by asalant
