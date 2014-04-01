@@ -1,3 +1,11 @@
+h2. Visits Report Now Includes person_id
+
+_March 31, 2014_ by asalant
+
+The folks in Urbana-Champaign have been working on a fork of Freehub tailored to the particular uses of their two shops there. In the meantime they've been using Freehub at http://freehub.bikekitchen.org. In order to help in moving their data into their new versions, they needed a <code>person_id</code> field in the Visits Report so that they could import visits associated with the right Person record.
+
+<code>person_id</code> is now the first column in that report.
+
 h2. Upgraded to Ruby 1.9
 
 _March 31, 2014_ by asalant
