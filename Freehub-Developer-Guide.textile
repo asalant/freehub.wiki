@@ -10,7 +10,7 @@ See [[Where To Find Things]] to start getting familiar with Freehub.
 
 h2. Development
 
-Set up your development environment with recent versions of MySQL and Rails version 2.3.17 per "http://rubyonrails.org/down":http://rubyonrails.org/down.
+Set up your development environment with recent versions of [rvm](https://rvm.io/), MySQL and Rails version 2.3.17 per "http://rubyonrails.org/down":http://rubyonrails.org/down.
 
 Then check out Freehub, create the test and development databases, migrate the database the current version and run the test suite:
 
