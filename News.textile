@@ -1,3 +1,13 @@
+h2. Reporting Enhancements
+
+_May 23, 2016_ by asalant
+
+Much thanks to "@wonderificdave":https://github.com/wonderificdave for giving reporting and CSV export some overdue love:
+
+* tags are now included in People Report CSV export
+* People report now supports filtering by "staff" attribute
+* "bugfix #22":https://github.com/asalant/freehub/issues/22 Services report now correctly exports notes
+
 h2. Visits Report Now Includes person_id
 
 _March 31, 2014_ by asalant
