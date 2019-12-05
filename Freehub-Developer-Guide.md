@@ -1,6 +1,6 @@
 This developer guide is a work in progress with information added as we need to capture it.
 
-h2. Contributors
+## Contributors
 
 To contribute to Freehub, feel free to send a pull request or join the "freehub-users google group":http://groups.google.com/group/freehub-users. We'll take it from there.
 
@@ -8,7 +8,7 @@ You can check Freehub out from "GitHub":http://github.com/asalant/freehub.
 
 See [[Where To Find Things]] to start getting familiar with Freehub.
 
-h2. Development
+## Development
 
 Freehub was originally created in 2008 and is worked on part time or not at all for long stretches of time (like years!). For this reason, it has a number of dependencies that are out of date. For example, it uses Ruby 1.9.3 and Rails 2.3. If anyone wants to help update to more modern versions of Ruby and Rails, let us know ;-)
 
@@ -70,11 +70,11 @@ To run any rake tasks or scripts in the Rails container, just prefix with `docke
 
 For background and more info on this Docker setup, see "this post":https://blog.codeship.com/running-rails-development-environment-docker/.
 
-h2. Deployment
+## Deployment
 
 For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. Use the "AppCloud dashboard":https://cloud.engineyard.com/dashboard to trigger new stage and production deploys. 
 
-h3. Command Line
+### Command Line
 
 You may also trigger deploys with "GitHub post-commit hooks":http://docs.engineyard.com/howtos/howto-deploy-your-app-from-github-with-a-post-commit-hook.
 
@@ -94,7 +94,7 @@ git commit --allow-empty -m"[deploy Freehub_Production migrate] Deploy release b
 git push origin release</code>
 </pre>
 
-h2. Related Projects/Tools
+## Related Projects/Tools
 
 Freehub uses:
 
@@ -102,12 +102,12 @@ Freehub uses:
 * the Ruby Test::Unit testing suite with Rails fixtures.
 * "annotate-models":http://github.com/ctran/annotate_models plugin for model schema information
 
-h2. References and Tutorials
+## References and Tutorials
 
 * "Rails API, method reference":http://api.rubyonrails.org/
 * "Front to back Rails tutorial":http://railstutorial.org/  that uses github as its example VCS. Uses Heroku for deployment, eRB for views and rspec for testing, which isn't that helpful, but it's a good starter tutorial anyway.
 * "RailsGuides":http://guides.rubyonrails.org/index.html In depth guides to particular features. Look here if you're already familiar with rails, but need more.
 
-h2. License
+## License
 
 Freehub is licensed for use under the "Apache 2.0 License":http://www.apache.org/licenses/LICENSE-2.0.
