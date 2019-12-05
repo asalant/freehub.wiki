@@ -1,4 +1,8 @@
-For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. Use the "AppCloud dashboard":https://cloud.engineyard.com/dashboard to trigger new stage and production deploys. 
+For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. 
+
+## Deploying
+
+Use the "AppCloud dashboard":https://cloud.engineyard.com/dashboard to trigger new stage and production deploys. 
 
 ## Command Line
 
@@ -19,3 +23,13 @@ git checkout release
 git commit --allow-empty -m"[deploy Freehub_Production migrate] Deploy release branch to production" 
 git push origin release
 ```
+
+## Configuration
+
+### Database
+
+EngineYard handles configuring connections to production and staging databases.
+
+### Email
+
+We use SendMail to send emails in production that is configured on EngineYard using [this Chef recipe](https://github.com/engineyard/ey-cloud-recipes/tree/master/cookbooks/ssmtp) 
