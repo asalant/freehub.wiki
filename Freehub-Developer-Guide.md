@@ -63,30 +63,6 @@ To run any rake tasks or scripts in the Rails container, just prefix with `docke
 
 For background and more info on this Docker setup, see "this post":https://blog.codeship.com/running-rails-development-environment-docker/.
 
-## Deployment
-
-For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. Use the "AppCloud dashboard":https://cloud.engineyard.com/dashboard to trigger new stage and production deploys. 
-
-### Command Line
-
-You may also trigger deploys with "GitHub post-commit hooks":http://docs.engineyard.com/howtos/howto-deploy-your-app-from-github-with-a-post-commit-hook.
-
-To merge master to the stable release branch and deploy to staging:
-
-```
-git checkout release
-git merge -m"[deploy Freehub_Staging migrate] Deploy release branch to staging" master 
-git push origin release
-```
-
-To release the stable release branch to production:
-
-```
-git checkout release
-git commit --allow-empty -m"[deploy Freehub_Production migrate] Deploy release branch to production" 
-git push origin release
-```
-
 ## Related Projects/Tools
 
 Freehub uses:
