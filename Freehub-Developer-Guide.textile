@@ -2,7 +2,7 @@ This developer guide is a work in progress with information added as we need to 
 
 h2. Contributors
 
-To contribute to Freehub, join the "freehub-users google group":http://groups.google.com/group/freehub-users and introduce yourself. We'll take it from there.
+To contribute to Freehub, feel free to send a pull request or join the "freehub-users google group":http://groups.google.com/group/freehub-users. We'll take it from there.
 
 You can check Freehub out from "GitHub":http://github.com/asalant/freehub.
 
@@ -10,29 +10,65 @@ See [[Where To Find Things]] to start getting familiar with Freehub.
 
 h2. Development
 
-Set up your development environment with recent versions of "rvm":https://rvm.io/, MySQL and Rails version 2.3.17 per "http://rubyonrails.org/down":http://rubyonrails.org/down.
+Freehub was originally created in 2008 and is worked on part time or not at all for long stretches of time (like years!). For this reason, it has a number of dependencies that are out of date. For example, it uses Ruby 1.9.3 and Rails 2.3. If anyone wants to help update to more modern versions of Ruby and Rails, let us know ;-)
 
-Then check out Freehub, create the test and development databases, migrate the database the current version and run the test suite:
+Freehub is set up for development using Docker in order to make it easy to get set up with the correct versions of Ruby, Rails, and MySQL.
+
+To get set up developing Freehub with Docker, first install "Docker and Docker Compose":https://hub.docker.com/?overlay=onboarding (Compose is included with Docker Desktop for Mac and Windows).
+
+Then checkout Freehub:
 
 <pre>
 <code>git clone http://github.com/asalant/freehub.git freehub
-cd freehub
-rake db:create:all
-rake db:migrate
-rake test</code>
+cd freehub</code>
 </pre>
 
-If all tests pass you are set up and ready to go. To load the fixture data so that you can play with Freehub in your development environment run:
+Bootstrap the Docker images, create the development databases, and load test data:
 
 <pre>
-<code>rake db:fixtures:load</code>
+<code>docker-compose build
+docker-compose up -d mysql
+docker-compose run app rake db:create db:migrate db:fixtures:load
+docker-compose run app rake db:create RAILS_ENV=test </code>
 </pre>
 
-See test/fixtures/users.yml for test login information.
+Once you have done this you can start the app, log in, and play around. You can log in as the `sfbk` test user with password `test`:
 
-h3. Linux Setup Notes
+<pre>
+<code>docker-compose up
+open http://localhost:3000</code>
+</pre>
 
-Installing the MySQL gem on Fedora requires the ruby-devel package. Ubuntu based (and probably Debian based) distros require package libmysql-ruby. It may be easier to install the gem from your package manager than using the gem install scripts.
+To run the test suite:
+
+<pre>
+<code>docker-compose run app rake test</code>
+</pre>
+
+To get a console into the docker MySQL instance (the development root password is `password`):
+
+<pre>
+<code>docker-compose run app mysql freehub_for_all_development -h mysql -u root -p</code>
+</pre>
+
+To shut down the containers (but not lose database data):
+
+<pre>
+<code>docker-compose stop</code>
+</pre>
+
+To stop and remove the containers (losing database data):
+
+<pre>
+<code>docker-compose down</code>
+</pre>
+
+
+What's going on here is that we are using `docker-compose` to manage two docker containers, one that runs the Rails app and one that runs MySQL. The container running the app is started with your local `freehub` working directory mapped to `/app` in the container where Rails is run from. You can make changes locally and they will be picked up immediately.
+
+To run any rake tasks or scripts in the Rails container, just prefix with `docker-compose run app`. If you make changes to gem dependencies, you'll need to rebuild the app container with `docker-compose build`.
+
+For background and more info on this Docker setup, see "this post":https://blog.codeship.com/running-rails-development-environment-docker/.
 
 h2. Deployment
 
