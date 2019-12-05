@@ -1,4 +1,4 @@
-For information on how to make changes to Freehub, see the [[Freehub Developer Guide]]. This document is for administrators old.
+For information on how to make changes to Freehub, see the [[Freehub Developer Guide]]. This document is for administrators only.
 
 For http://freehub.bikekitchen.org, Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. http://freehub-staging.bikekitchen.org is also available for testing.
 
