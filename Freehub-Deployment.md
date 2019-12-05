@@ -1,4 +1,6 @@
-For http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. http://freehub-staging.bikekitchen.org is also available for testing.
+For information on how to make changes to Freehub, see the [Freehub Developer Guide]. This document is for administrators old.
+
+For http://freehub.bikekitchen.org, Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. http://freehub-staging.bikekitchen.org is also available for testing.
 
 ## Deploying
 
@@ -32,4 +34,4 @@ EngineYard handles configuring connections to production and staging databases.
 
 ### Email
 
-We use SendMail to send emails in production that is configured on EngineYard using [this Chef recipe](https://github.com/engineyard/ey-cloud-recipes/tree/master/cookbooks/ssmtp) 
+We use SendMail to send emails in production that is configured on EngineYard using [this Chef recipe](https://github.com/engineyard/ey-cloud-recipes/tree/master/cookbooks/ssmtp). [This page](https://support.cloud.engineyard.com/hc/en-us/articles/205407438-Customize-Your-Environment-with-Chef-Recipes) has more information on using Chef with EngineYard.
