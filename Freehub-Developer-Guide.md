@@ -2,9 +2,9 @@ This developer guide is a work in progress with information added as we need to 
 
 ## Contributors
 
-To contribute to Freehub, feel free to send a pull request or join the "freehub-users google group":http://groups.google.com/group/freehub-users. We'll take it from there.
+To contribute to Freehub, feel free to send a pull request or join the [freehub-users google group](http://groups.google.com/group/freehub-users). We'll take it from there.
 
-You can check Freehub out from "GitHub":http://github.com/asalant/freehub.
+You can check Freehub out from [GitHub](http://github.com/asalant/freehub).
 
 See [[Where To Find Things]] to start getting familiar with Freehub.
 
@@ -14,54 +14,47 @@ Freehub was originally created in 2008 and is worked on part time or not at all 
 
 Freehub is set up for development using Docker in order to make it easy to get set up with the correct versions of Ruby, Rails, and MySQL.
 
-To get set up developing Freehub with Docker, first install "Docker and Docker Compose":https://hub.docker.com/?overlay=onboarding (Compose is included with Docker Desktop for Mac and Windows).
+To get set up developing Freehub with Docker, first install [Docker and Docker Compose](https://hub.docker.com/?overlay=onboarding) (Compose is included with Docker Desktop for Mac and Windows).
 
 Then checkout Freehub:
 
-<pre>
-<code>git clone http://github.com/asalant/freehub.git freehub
-cd freehub</code>
-</pre>
+```
+git clone http://github.com/asalant/freehub.git freehub
+cd freehub
+```
 
 Bootstrap the Docker images, create the development databases, and load test data:
 
-<pre>
-<code>docker-compose build
+```docker-compose build
 docker-compose up -d mysql
 docker-compose run app rake db:create db:migrate db:fixtures:load
-docker-compose run app rake db:create RAILS_ENV=test </code>
-</pre>
+docker-compose run app rake db:create RAILS_ENV=test
+```
 
 Once you have done this you can start the app, log in, and play around. You can log in as the `sfbk` test user with password `test`:
 
-<pre>
-<code>docker-compose up
-open http://localhost:3000</code>
-</pre>
+```
+docker-compose up
+open http://localhost:3000
+```
 
 To run the test suite:
 
-<pre>
-<code>docker-compose run app rake test</code>
-</pre>
+```
+docker-compose run app rake test
+```
 
 To get a console into the docker MySQL instance (the development root password is `password`):
 
-<pre>
-<code>docker-compose run app mysql freehub_for_all_development -h mysql -u root -p</code>
-</pre>
+`docker-compose run app mysql freehub_for_all_development -h mysql -u root -p`
 
 To shut down the containers (but not lose database data):
 
-<pre>
-<code>docker-compose stop</code>
-</pre>
+`docker-compose stop`
 
 To stop and remove the containers (losing database data):
 
-<pre>
-<code>docker-compose down</code>
-</pre>
+`docker-compose down`
 
 
 What's going on here is that we are using `docker-compose` to manage two docker containers, one that runs the Rails app and one that runs MySQL. The container running the app is started with your local `freehub` working directory mapped to `/app` in the container where Rails is run from. You can make changes locally and they will be picked up immediately.
@@ -80,19 +73,19 @@ You may also trigger deploys with "GitHub post-commit hooks":http://docs.enginey
 
 To merge master to the stable release branch and deploy to staging:
 
-<pre>
-<code>git checkout release
+```
+git checkout release
 git merge -m"[deploy Freehub_Staging migrate] Deploy release branch to staging" master 
-git push origin release</code>
-</pre>
+git push origin release
+```
 
 To release the stable release branch to production:
 
-<pre>
-<code>git checkout release
+```
+git checkout release
 git commit --allow-empty -m"[deploy Freehub_Production migrate] Deploy release branch to production" 
-git push origin release</code>
-</pre>
+git push origin release
+```
 
 ## Related Projects/Tools
 
