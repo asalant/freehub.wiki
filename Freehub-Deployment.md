@@ -1,12 +1,12 @@
-For "http://freehub.bikekitchen.org":http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. 
+For http://freehub.bikekitchen.org Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. http://freehub-staging.bikekitchen.org is also available for testing.
 
 ## Deploying
 
-Use the "AppCloud dashboard":https://cloud.engineyard.com/dashboard to trigger new stage and production deploys. 
+Use the [AppCloud dashboard](https://cloud.engineyard.com/dashboard) to trigger new stage and production deploys. 
 
 ## Command Line
 
-You may also trigger deploys with "GitHub post-commit hooks":http://docs.engineyard.com/howtos/howto-deploy-your-app-from-github-with-a-post-commit-hook.
+You may also trigger deploys with [GitHub post-commit hooks](http://docs.engineyard.com/howtos/howto-deploy-your-app-from-github-with-a-post-commit-hook).
 
 To merge master to the stable release branch and deploy to staging:
 
