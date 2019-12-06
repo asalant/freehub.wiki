@@ -8,22 +8,11 @@ Use the [AppCloud dashboard](https://cloud.engineyard.com/dashboard) to trigger 
 
 ## Command Line
 
-You may also trigger deploys with [GitHub post-commit hooks](http://docs.engineyard.com/howtos/howto-deploy-your-app-from-github-with-a-post-commit-hook).
-
-To merge master to the stable release branch and deploy to staging:
+You may also [trigger deploys using the EngineYard `ey` utility](https://support.cloud.engineyard.com/hc/en-us/articles/205406968-Deploy-from-the-CLI-Engine-Yard-CLI-User-Guide-).
 
 ```
-git checkout release
-git merge -m"[deploy Freehub_Staging migrate] Deploy release branch to staging" master 
-git push origin release
-```
-
-To release the stable release branch to production:
-
-```
-git checkout release
-git commit --allow-empty -m"[deploy Freehub_Production migrate] Deploy release branch to production" 
-git push origin release
+gem install engineyard
+ey deploy -e Freehub_v4_Staging
 ```
 
 ## Configuration
