@@ -26,27 +26,28 @@ cd freehub
 Bootstrap the Docker images, create the development databases, and load test data:
 
 ```docker-compose build
-docker-compose up -d mysql
-docker-compose run app rake db:create db:migrate db:fixtures:load
-docker-compose run app rake db:create RAILS_ENV=test
+docker-compose up
+docker-compose exec app rake db:create db:migrate db:fixtures:load
+docker-compose exec app rake db:create RAILS_ENV=test
 ```
 
 Once you have done this you can start the app, log in, and play around. You can log in as the `sfbk` test user with password `test`:
 
 ```
-docker-compose up
 open http://localhost:3000
 ```
 
 To run the test suite:
 
 ```
-docker-compose run app rake test
+docker-compose exec app rake test
 ```
 
 To get a console into the docker MySQL instance (the development root password is `password`):
 
-`docker-compose run app mysql freehub_for_all_development -h mysql -u root -p`
+`docker-compose exec app mysql freehub_for_all_development -h mysql -u root -p`
+
+Use `run` instead of `exec` in any of the above commands if the `app` container has not been started with docker-compose up`.
 
 To shut down the containers (but not lose database data):
 
