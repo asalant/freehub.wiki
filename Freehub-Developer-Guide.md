@@ -18,14 +18,15 @@ To get set up developing Freehub with Docker, first install [Docker and Docker C
 
 Then checkout Freehub:
 
-```
-git clone http://github.com/asalant/freehub.git freehub
+```bash
+git clone https://github.com/asalant/freehub.git
 cd freehub
 ```
 
 Bootstrap the Docker images, create the development databases, and load test data:
 
-```docker-compose build
+```bash
+docker-compose build
 docker-compose up
 docker-compose exec app rake db:create db:migrate db:fixtures:load
 docker-compose exec app rake db:create RAILS_ENV=test
@@ -33,30 +34,35 @@ docker-compose exec app rake db:create RAILS_ENV=test
 
 Once you have done this you can start the app, log in, and play around. You can log in as the `sfbk` test user with password `test`:
 
-```
+```bash
 open http://localhost:3000
 ```
 
 To run the test suite:
 
-```
+```bash
 docker-compose exec app rake test
 ```
 
 To get a console into the docker MySQL instance (the development root password is `password`):
 
-`docker-compose exec app mysql freehub_for_all_development -h mysql -u root -p`
+```bash
+docker-compose exec app mysql freehub_for_all_development -h mysql -u root -p
+```
 
-Use `run` instead of `exec` in any of the above commands if the `app` container has not been started with docker-compose up`.
+Use `run` instead of `exec` in any of the above commands if the `app` container has not been started with `docker-compose up`.
 
 To shut down the containers (but not lose database data):
 
-`docker-compose stop`
+```bash
+docker-compose stop
+```
 
 To stop and remove the containers (losing database data):
 
-`docker-compose down`
-
+```bash
+docker-compose down
+```
 
 What's going on here is that we are using `docker-compose` to manage two docker containers, one that runs the Rails app and one that runs MySQL. The container running the app is started with your local `freehub` working directory mapped to `/app` in the container where Rails is run from. You can make changes locally and they will be picked up immediately.
 
