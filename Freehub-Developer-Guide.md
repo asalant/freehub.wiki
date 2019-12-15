@@ -31,13 +31,16 @@ docker-compose up
 docker-compose exec app rake db:create db:migrate db:fixtures:load
 docker-compose exec app rake db:create RAILS_ENV=test
 ```
-
-Once you have done this you can start the app, log in, and play around. You can log in as the `sfbk` test user with password `test`:
+Once you have done this you can start the app, log in, and play around.
 
 ```bash
 open http://localhost:3000
 ```
-
+The test user below is preconfigured.
+```
+username: sfbk
+password: test
+```
 To run the test suite:
 
 ```bash
