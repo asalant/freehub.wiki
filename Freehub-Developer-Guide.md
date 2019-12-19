@@ -28,7 +28,7 @@ Bootstrap the Docker images, create the development databases, and load test dat
 ```bash
 docker-compose build
 docker-compose up
-docker-compose exec app rake db:create db:migrate db:fixtures:load
+docker-compose exec app rake db:create db:schema:load db:fixtures:load
 docker-compose exec app rake db:create RAILS_ENV=test
 ```
 Once you have done this you can start the app, log in, and play around.
