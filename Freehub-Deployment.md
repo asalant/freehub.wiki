@@ -1,6 +1,6 @@
 For information on how to make changes to Freehub, see the [[Freehub Developer Guide]]. This document is for administrators only.
 
-For http://freehub.bikekitchen.org, Freehub is deployed on Engine Yard AppCloud from the 'release' branch of this GitHub project. http://freehub-staging.bikekitchen.org is also available for testing.
+For http://freehub.bikekitchen.org, Freehub is deployed on Engine Yard AppCloud from the 'master' branch of this GitHub project. http://freehub-staging.bikekitchen.org is also available for testing.
 
 ## Deploying
 
@@ -12,7 +12,7 @@ You may also [trigger deploys using the EngineYard `ey` utility](https://support
 
 ```
 gem install engineyard
-ey deploy -e Freehub_v4_Staging -r release [--no-migrate]
+ey deploy -e Freehub_v4_Staging [--no-migrate]
 ```
 
 ## Configuration
