@@ -61,14 +61,14 @@ acme.sh --install-cert -d freehub-staging.bikekitchen.org \
 --reloadcmd “sudo /etc/init.d/nginx reload"
 ```
 
-Edit /etc/nginx/servers/freehub/customer.ssl_cert
+Edit `/etc/nginx/servers/freehub/customer.ssl_cert`
 
 ```
 ssl on;
 ssl_certificate /data/letsencrypt/live/freehub-staging.bikekitchen.org/fullchain.pem;
 ssl_certificate_key     /data/letsencrypt/live/freehub-staging.bikekitchen.org/key.pem;
 ssl_trusted_certificate /data/letsencrypt/live/freehub-staging.bikekitchen.org/a.pem;
-``
+```
 
 Then run:
 
@@ -81,7 +81,7 @@ sudo /etc/init.d/nginx reload
 Verify SSL certificates are correctly configured at [SSL Checker](https://www.sslshopper.com/ssl-checker.html#hostname=freehub-staging.bikekitchen.org). If `acme.sh` is set up correctly, it will renew the SSL certificates every 90 days with a job scheduled  in the `deploy` user crontab.
 
 
-Edit /etc/nginx/servers/freehub/custom.conf to redirect HTTP to HTTPS
+Edit `/etc/nginx/servers/freehub/custom.conf` to redirect HTTP to HTTPS
 
 ```
 return 301 https://$host$request_uri;
