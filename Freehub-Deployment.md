@@ -12,7 +12,7 @@ You may also [trigger deploys using the EngineYard `ey` utility](https://support
 
 ```
 gem install engineyard
-ey deploy -e Freehub_v4_Staging
+ey deploy -e Freehub_v4_Staging -r release [--no-migrate]
 ```
 
 ## Configuration
@@ -33,3 +33,57 @@ Basic steps for next time a new environment is set up:
 * Apply changes to the environment from the EY dashboard
 * Copy `/data/ssmtp/ssmtp.conf` from an existing environment using `scp` (`sudo mv ssmtp.conf /data/ssmtp/ssmtp.conf` on the destination instance once the file is there)
 * Done
+
+### SSL
+
+Freehub uses free SSL certs from the EFF Let's Encrypt service. They are managed using [`acme.sh`](https://github.com/Neilpang/acme.sh) on each of the application servers and are set up as follows.
+
+First enable SSL in the environment by assigning any SSL cert from the dashboard and Applying. This sets up the nginx SSL config files. (See https://support.cloud.engineyard.com/hc/en-us/requests/159530.)
+
+On the application server:
+
+```
+curl https://get.acme.sh | sh
+
+mkdir -p /data/letsencrypt/www/.well-known/acme-challenge
+Edit /data/nginx/servers/freehub/custom.conf
+location /.well-known/acme-challenge/ {
+  alias /data/letsencrypt/www/.well-known/acme-challenge/;
+}
+
+mkdir -p /data/letsencrypt/live/freehub-staging.bikekitchen.org/
+
+acme.sh --install-cert -d freehub-staging.bikekitchen.org \
+--cert-file /data/letsencrypt/live/freehub-staging.bikekitchen.org/cert.pem \
+--key-file /data/letsencrypt/live/freehub-staging.bikekitchen.org/key.pem \
+--fullchain-file /data/letsencrypt/live/freehub-staging.bikekitchen.org/fullchain.pem \
+--ca-file /data/letsencrypt/live/freehub-staging.bikekitchen.org/a.pem \
+--reloadcmd “sudo /etc/init.d/nginx reload"
+```
+
+Edit /etc/nginx/servers/freehub/customer.ssl_cert
+
+```
+ssl on;
+ssl_certificate /data/letsencrypt/live/freehub-staging.bikekitchen.org/fullchain.pem;
+ssl_certificate_key     /data/letsencrypt/live/freehub-staging.bikekitchen.org/key.pem;
+ssl_trusted_certificate /data/letsencrypt/live/freehub-staging.bikekitchen.org/a.pem;
+``
+
+Then run:
+
+```
+sudo /etc/init.d/nginx configtest
+sudo /etc/init.d/nginx reload
+```
+
+
+Verify SSL certificates are correctly configured at [SSL Checker](https://www.sslshopper.com/ssl-checker.html#hostname=freehub-staging.bikekitchen.org). If `acme.sh` is set up correctly, it will renew the SSL certificates every 90 days with a job scheduled  in the `deploy` user crontab.
+
+
+Edit /etc/nginx/servers/freehub/custom.conf to redirect HTTP to HTTPS
+
+```
+return 301 https://$host$request_uri;
+```
+
