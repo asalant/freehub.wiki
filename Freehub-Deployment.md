@@ -46,28 +46,47 @@ On the application server:
 curl https://get.acme.sh | sh
 
 mkdir -p /data/letsencrypt/www/.well-known/acme-challenge
-Edit /data/nginx/servers/freehub/custom.conf
+vi /data/nginx/servers/freehub/custom.conf
+```
+
+Add:
+
+```
 location /.well-known/acme-challenge/ {
   alias /data/letsencrypt/www/.well-known/acme-challenge/;
 }
-
-mkdir -p /data/letsencrypt/live/freehub-staging.bikekitchen.org/
-
-acme.sh --install-cert -d freehub-staging.bikekitchen.org \
---cert-file /data/letsencrypt/live/freehub-staging.bikekitchen.org/cert.pem \
---key-file /data/letsencrypt/live/freehub-staging.bikekitchen.org/key.pem \
---fullchain-file /data/letsencrypt/live/freehub-staging.bikekitchen.org/fullchain.pem \
---ca-file /data/letsencrypt/live/freehub-staging.bikekitchen.org/a.pem \
---reloadcmd “sudo /etc/init.d/nginx reload"
 ```
 
-Edit `/etc/nginx/servers/freehub/customer.ssl_cert`
+Then reload nginx and issue the cert:
+```
+sudo /etc/init.d/nginx configtest
+sudo /etc/init.d/nginx reload
+
+acme.sh --issue -d freehub.bikekitchen.org -w /data/letsencrypt/www
+```
+
+Then install the cert. This also sets up a daily cron job to check the cert and reissue if it is expiring.
+
+```
+mkdir -p /data/letsencrypt/live/freehub.bikekitchen.org/
+
+acme.sh --install-cert -d freehub.bikekitchen.org \
+--cert-file /data/letsencrypt/live/freehub.bikekitchen.org/cert.pem \
+--key-file /data/letsencrypt/live/freehub.bikekitchen.org/key.pem \
+--fullchain-file /data/letsencrypt/live/freehub.bikekitchen.org/fullchain.pem \
+--ca-file /data/letsencrypt/live/freehub.bikekitchen.org/a.pem \
+--reloadcmd "sudo /etc/init.d/nginx reload"
+
+vi /etc/nginx/servers/freehub/customer.ssl_cert
+```
+
+Comment out include directive and add:
 
 ```
 ssl on;
-ssl_certificate /data/letsencrypt/live/freehub-staging.bikekitchen.org/fullchain.pem;
-ssl_certificate_key     /data/letsencrypt/live/freehub-staging.bikekitchen.org/key.pem;
-ssl_trusted_certificate /data/letsencrypt/live/freehub-staging.bikekitchen.org/a.pem;
+ssl_certificate /data/letsencrypt/live/freehub.bikekitchen.org/fullchain.pem;
+ssl_certificate_key     /data/letsencrypt/live/freehub.bikekitchen.org/key.pem;
+ssl_trusted_certificate /data/letsencrypt/live/freehub.bikekitchen.org/a.pem;
 ```
 
 Then run:
@@ -78,7 +97,9 @@ sudo /etc/init.d/nginx reload
 ```
 
 
-Verify SSL certificates are correctly configured at [SSL Checker](https://www.sslshopper.com/ssl-checker.html#hostname=freehub-staging.bikekitchen.org). If `acme.sh` is set up correctly, it will renew the SSL certificates every 90 days with a job scheduled  in the `deploy` user crontab.
+Verify SSL certificates are correctly configured at [SSL Checker](https://www.sslshopper.com/ssl-checker.html#hostname=freehub.bikekitchen.org). 
+
+If `acme.sh` is set up correctly, it will renew the SSL certificates every 90 days with a job scheduled  in the `deploy` user crontab. Confirm it is configured in the crontab with `crontab -l`.
 
 
 Edit `/etc/nginx/servers/freehub/custom.conf` to redirect HTTP to HTTPS
