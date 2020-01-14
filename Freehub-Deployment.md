@@ -108,3 +108,5 @@ Edit `/etc/nginx/servers/freehub/custom.conf` to redirect HTTP to HTTPS
 return 301 https://$host$request_uri;
 ```
 
+[Set up email notifications](https://github.com/Neilpang/acme.sh/wiki/notify#3-set-notification-for-mail) to monitor the daily cron job that checks the Let's Encrypt certificate and renews it if needed. `sendmail` is configured on the app server to use the SendGrid service.
+
