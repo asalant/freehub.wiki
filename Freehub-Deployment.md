@@ -4,9 +4,24 @@ For http://freehub.bikekitchen.org, Freehub is deployed on Engine Yard AppCloud 
 
 ## Deploying
 
+### Tag Release
+
+Prior deploying a new version, [tag the release](https://dev.to/neshaz/a-tutorial-for-tagging-releases-in-git-147e) with tag name in the format `v1.0.0` with:
+
+```
+git co master
+git pull origin master
+git tag -a v1.0.0 -m "Something about the significance of this release"
+git push origin v1.0.0
+```
+
+Increment the patch version (`v1.0.0` goes to `v1.0.1`) unless there are significant changes.
+
+### From EngineYard Dashboard
+
 Use the [AppCloud dashboard](https://cloud.engineyard.com/dashboard) to trigger new stage and production deploys. 
 
-## Command Line
+### Command Line
 
 You may also [trigger deploys using the EngineYard `ey` utility](https://support.cloud.engineyard.com/hc/en-us/articles/205406968-Deploy-from-the-CLI-Engine-Yard-CLI-User-Guide-).
 
