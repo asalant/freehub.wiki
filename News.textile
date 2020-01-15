@@ -1,3 +1,16 @@
+h2. Infrastructure Upgrades Complete
+
+_December 20, 2019_ by asalant
+
+Engine Yard contacted me in mid-2019 to request that we upgrade the Engine Yard Cloud stack version we use. Freehub has been running on the same infrastructure since we first deployed there in 2010. The AWS instance types we were using have reached end of life and Engine Yard is no longer going to support legacy stack versions in 2020.
+
+Freehub is now live with a number of updates to improve stability and security:
+
+* EY stack upgrade to version 4
+* MySQL upgraded to v5.6
+* SSL set up on production and staging to be used for all requests
+* [[Docker Compose-based build environment|Freehub Developer Guide]] to make it easy to do development using the Ruby 1.9.3 and Rails 2.3 (please contact @asalant if you're interested in helping to update these to modern versions)
+
 h2. Reporting Enhancements
 
 _May 23, 2016_ by asalant
