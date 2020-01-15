@@ -1,6 +1,22 @@
+h2. Responsive Layout for Smartphone and Tablet
+
+_January 15, 2020_ by asalant
+
+Release v1.2.0
+
+Freehub was originally created before smartphone web browsers and has not been updated to be mobile-friendly. Until now.
+
+This release adds minimal changes to make the existing Freehub two column layout collapse to one column on narrow screens. It also includes explicit styling to many form elements so they look and behave consistently across desktop and mobile browsers.
+
+Many thanks to "@jgravois":https://github.com/jgravois for kicking off this effort and for helping to bring it across the finish line.
+
+Are you using Freehub on your phone? Are these changes an improvement for you? Your feedback is welcome and encouraged. Email "freehub@bikekitchen.org":mailto:freehub@bikekitchen.org.
+
 h2. Infrastructure Upgrades Complete
 
 _December 20, 2019_ by asalant
+
+Release v1.1.0
 
 Engine Yard contacted me in mid-2019 to request that we upgrade the Engine Yard Cloud stack version we use. Freehub has been running on the same infrastructure since we first deployed there in 2010. The AWS instance types we were using have reached end of life and Engine Yard is no longer going to support legacy stack versions in 2020.
 
