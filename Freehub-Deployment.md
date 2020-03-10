@@ -120,7 +120,10 @@ If `acme.sh` is set up correctly, it will renew the SSL certificates every 90 da
 Edit `/etc/nginx/servers/freehub/custom.conf` to redirect HTTP to HTTPS
 
 ```
-return 301 https://$host$request_uri;
+# Redirect all other traffic on 80 to https:// to force SSL
+location ~ ^/?!(\/.well-known)/ {
+  return 301 https://$host$request_uri;
+}
 ```
 
 [Set up email notifications](https://github.com/Neilpang/acme.sh/wiki/notify#3-set-notification-for-mail) to monitor the daily cron job that checks the Let's Encrypt certificate and renews it if needed. `sendmail` is configured on the app server to use the SendGrid service.
