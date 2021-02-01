@@ -40,6 +40,8 @@ EngineYard handles configuring connections to production and staging databases.
 
 We use SendMail to send emails in production that is configured on EngineYard using [this Chef recipe](https://github.com/engineyard/ey-cloud-recipes/tree/master/cookbooks/ssmtp). [This page](https://support.cloud.engineyard.com/hc/en-us/articles/205407438-Customize-Your-Environment-with-Chef-Recipes) has more information on using Chef with EngineYard.
 
+SendGrid requires that applications use an API key to send emails. The Freehub SendGrid account is set up with a "send mail only" API key. Keys cannot be viewed after they are created but you can just create another one if needed for a new configuration. Using SendGrid API keys with older authentication styles, use username "apikey" and the API key as the password.
+
 Basic steps for next time a new environment is set up:
 * Check out `ey-cloud-recipes`
 * Edit `cookbooks/main/default.rb` to enable `ssmtp`
@@ -48,6 +50,8 @@ Basic steps for next time a new environment is set up:
 * Apply changes to the environment from the EY dashboard
 * Copy `/data/ssmtp/ssmtp.conf` from an existing environment using `scp` (`sudo mv ssmtp.conf /data/ssmtp/ssmtp.conf` on the destination instance once the file is there)
 * Done
+
+Test sendmail config with `echo "Subject: sendmail test" | sendmail -v my@email.com`.
 
 ### SSL
 
