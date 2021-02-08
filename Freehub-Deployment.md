@@ -121,13 +121,20 @@ Verify SSL certificates are correctly configured at [SSL Checker](https://www.ss
 If `acme.sh` is set up correctly, it will renew the SSL certificates every 90 days with a job scheduled  in the `deploy` user crontab. Confirm it is configured in the crontab with `crontab -l`.
 
 
-Edit `/etc/nginx/servers/freehub/custom.conf` to redirect HTTP to HTTPS
+Edit `/etc/nginx/servers/freehub.conf` to redirect HTTP to HTTPS. (The `/.well-known/acme-challenge` mapping in `freehub/custom.conf` will take priority.)
 
 ```
-# Redirect all other traffic on 80 to https:// to force SSL
-location ~ ^/?!(\/.well-known)/ {
+location / {
   return 301 https://$host$request_uri;
+  ...
 }
+```
+
+Then run:
+
+```
+sudo /etc/init.d/nginx configtest
+sudo /etc/init.d/nginx reload
 ```
 
 [Set up email notifications](https://github.com/Neilpang/acme.sh/wiki/notify#3-set-notification-for-mail) to monitor the daily cron job that checks the Let's Encrypt certificate and renews it if needed. `sendmail` is configured on the app server to use the SendGrid service.
