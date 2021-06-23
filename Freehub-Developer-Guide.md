@@ -23,11 +23,10 @@ git clone https://github.com/asalant/freehub.git
 cd freehub
 ```
 
-Bootstrap the Docker images, create the development databases, and load test data:
+Bootstrap the Docker images, start the Rails app and database, create the development databases, and load test data:
 
 ```bash
 docker-compose build
-
 docker-compose up
 docker-compose exec app rake db:create db:schema:load db:fixtures:load
 docker-compose exec app rake db:create RAILS_ENV=test
