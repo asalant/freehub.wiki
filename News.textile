@@ -1,3 +1,13 @@
+h2. Bug Fixes and People Report Enhancement
+
+_June 24, 2021_ by asalant
+
+We've had a couple minor releases over the past year, the most recent v1.2.3 just today. These releases include the following changes:
+
+* *v1.2.1* (February 25, 2020): Update tzinfo to resolve rare error in production with `DateTime:Class`
+* *v1.2.2* (May 5, 2020): Switch to using HTML 5 video player for the demo on the homepage (from @jgravois)
+* *v1.2.3* (June 25, 2021): Name formatting fix ("McDonald" no longer formats as "Mc Donald"), added email search to People Report (all from @dmliu010)
+
 h2. Responsive Layout for Smartphone and Tablet
 
 _January 15, 2020_ by asalant
