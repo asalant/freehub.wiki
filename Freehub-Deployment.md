@@ -19,7 +19,7 @@ Increment the patch version (`v1.0.0` goes to `v1.0.1`) unless there are signifi
 
 ### From EngineYard Dashboard
 
-Use the [AppCloud dashboard](https://cloud.engineyard.com/dashboard) to trigger new stage and production deploys. 
+Use the [AppCloud dashboard](https://login.engineyard.com/login?platform=eyc) to trigger new stage and production deploys. 
 
 ### Command Line
 
