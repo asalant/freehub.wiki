@@ -57,7 +57,9 @@ Test sendmail config with `echo "Subject: sendmail test" | sendmail -v my@email.
 
 Freehub uses free SSL certs from the EFF Let's Encrypt service. They are managed using [`acme.sh`](https://github.com/Neilpang/acme.sh) on each of the application servers and are set up as follows.
 
-First enable SSL in the environment by assigning any SSL cert from the dashboard and Applying. This sets up the nginx SSL config files. (See https://support.cloud.engineyard.com/hc/en-us/requests/159530.)
+On Sept 30 2021, the Let's Ecrypt original root certificate expired and was replaced by a new one that needs to be updated on the servers. Follow [the steps for Stack v4 from Engine Yard](https://support.cloud.engineyard.com/hc/en-us/articles/4407649023515-Let-s-Encrypt-X3-root-certificate-expiration) to apply this update.
+
+Enable SSL in the environment by assigning any SSL cert from the dashboard and Applying. This sets up the nginx SSL config files. (See https://support.cloud.engineyard.com/hc/en-us/requests/159530.)
 
 On the application server:
 
