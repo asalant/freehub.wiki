@@ -120,7 +120,7 @@ sudo /etc/init.d/nginx reload
 
 Verify SSL certificates are correctly configured at [SSL Checker](https://www.sslshopper.com/ssl-checker.html#hostname=freehub.bikekitchen.org). 
 
-If `acme.sh` is set up correctly, it will renew the SSL certificates every 90 days with a job scheduled  in the `deploy` user crontab. Confirm it is configured in the crontab with `crontab -l`.
+If `acme.sh` is set up correctly, it will renew the SSL certificates every 90 days with a job scheduled  in the `deploy` user crontab. Confirm it is configured in the crontab with `crontab -l`. **Note:** EngineYard infrastructure overwrites the `deploy` user crontab in some instances. The cron job should be set up in the EY Cloud dashboard to run at least weekly. The job is: `"/home/deploy/.acme.sh"/acme.sh --cron --home "/home/deploy/.acme.sh" > /dev/null`
 
 
 Edit `/etc/nginx/servers/freehub.conf` to redirect HTTP to HTTPS. (The `/.well-known/acme-challenge` mapping in `freehub/custom.conf` will take priority.)
