@@ -4,7 +4,7 @@ _August 16, 2022_ by asalant
 
 *Release v1.2.4*
 
-Some minor updates to build environment to keep freehub happy running in CircleCI and deploying on EngineYard.
+Some minor updates to build environment to keep Freehub happy running in CircleCI and deploying on EngineYard. Also dependency updates to resolve some security warnings.
 
 h2. Bug Fixes and People Report Enhancement
 
