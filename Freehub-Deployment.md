@@ -141,3 +141,8 @@ sudo /etc/init.d/nginx reload
 
 [Set up email notifications](https://github.com/Neilpang/acme.sh/wiki/notify#3-set-notification-for-mail) to monitor the daily cron job that checks the Let's Encrypt certificate and renews it if needed. `sendmail` is configured on the app server to use the SendGrid service.
 
+```
+export MAIL_FROM="deploy@freehub.bikekitchen.org"
+export MAIL_TO="me@example.com"
+acme.sh --set-notify  --notify-hook mail
+```
