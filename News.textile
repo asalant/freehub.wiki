@@ -1,3 +1,16 @@
+h2. A New Home for Freehub + Security Fixes
+
+_February 1, 2026_ by asalant
+
+*Release v2.0.0*
+
+After 15 years of providing pro bono hosting to Freehub and the San Francisco Bike Kitchen, Engine Yard notified us that they could no longer provide hosting for free. We've moved Freehub to Digital Ocean to manage costs. Thanks to Engine Yard for the many years of support!
+
+This move required many updates to Freehub which are detailed at https://github.com/asalant/freehub/pull/68. Most notable are:
+* Many security fixes for Rails 2.5.3 applied by using Rails TLS Community Edition
+* Switch to using mySQL 8
+* Performance improvements to the Freehub homepage
+
 h2. Infrastructure upgrades
 
 _August 16, 2022_ by asalant
