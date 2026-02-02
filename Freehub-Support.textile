@@ -1,6 +1,6 @@
 h2. Feedback
 
-Please send comments and feedback to "freehub@bikekitchen.org":mailto:freehub@bikekitchen.org.
+Please send comments, feedback, or urgent issues to "freehub@bikekitchen.org":mailto:freehub@bikekitchen.org.
 
 h2. Bugs and Enhancements
 
